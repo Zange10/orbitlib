@@ -8,7 +8,7 @@
 
 void print_ephem(Ephem ephem) {
 	printf("Date: %f  (", ephem.epoch);
-	print_date(convert_JD_date(ephem.epoch, DATE_ISO), 0);
+	print_date(convert_JD_date(ephem.epoch, (DateSystem) {.date_type = DATE_ISO}), 0);
 	printf(")\nx: %g m,   y: %g m,   z: %g m\n"
 		   "vx: %g m/s,   vy: %g m/s,   vz: %g m/s\n\n",
 		   ephem.r.x, ephem.r.y, ephem.r.z, ephem.v.x, ephem.v.y, ephem.v.z);

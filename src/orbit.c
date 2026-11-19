@@ -192,7 +192,7 @@ OSV osv_from_elements(Orbit orbit, double t_since_ut0) {
 	return osv_from_orbit(orbit);
 }
 
-OSV get_body_osv_at_epoch(Body *body, double t_since_ut0) {
+OSV get_body_osv(Body *body, double t_since_ut0) {
 	CelestSystem *system = body->orbit.cb->system;
 	OSV osv = system->prop_method == ORB_ELEMENTS ?
 					osv_from_elements(body->orbit, t_since_ut0) :

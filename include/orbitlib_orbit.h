@@ -191,10 +191,10 @@ OSV osv_from_elements(Orbit orbit, double t);
  * or the body's orbital ephemeris and epoch
  *
  * @param body The celestial body
- * @param t Epoch time in seconds at which to compute the OSV
+ * @param time_since_ut0 Time since system's UT0 in seconds at which to compute the OSV
  * @return Orbital state vector (OSV) with position and velocity
  */
-OSV get_body_osv_at_epoch(Body *body, double t);
+OSV get_body_osv(Body *body, double time_since_ut0);
 
 /*
  * ------------------------------------
