@@ -8,15 +8,11 @@
 #define J2000_UT1950 2433282.5	// 1950-01-01T00:00
 
 double seconds2epoch(double t_in_sec, double ut0, DateSystem date_system) {
-	double hrs = 24;
-	if(date_system.date_type == DATE_CUSTOM) hrs = date_system.hours_per_day;
-	return t_in_sec/(hrs*60*60) + ut0;
+	return t_in_sec/secs_per_day(date_system) + ut0;
 }
 
 double epoch2seconds(double epoch, double ut0, DateSystem date_system) {
-	double hrs = 24;
-	if(date_system.date_type == DATE_CUSTOM) hrs = date_system.hours_per_day;
-	return (epoch-ut0)*hrs*60*60;
+	return (epoch-ut0)*secs_per_day(date_system);
 }
 
 int hrs_per_day(DateSystem date_system) {
@@ -223,7 +219,7 @@ double convert_date_JD_custom(Datetime date) {
 	double J = (date.y-1)*date.date_system.days_per_year;
 	J += date.d-1;
 
-	int hrs = date.date_system.hours_per_day;
+	int hrs = hrs_per_day(date.date_system);
 	J += (double)date.h/hrs;
 	J += (double)date.min/(hrs*60);
 	J += date.s/(hrs*60*60);
@@ -260,17 +256,17 @@ double jd_change_date(double jd, int delta_years, int delta_months, double delta
 Datetime get_date_difference_from_epochs(double jd0, double jd1, DateSystem date_system) {
 	double epoch_diff = jd1 - jd0;
 	Datetime date = {0, 0};
-	int hrs = 24;
-	if(date_system.date_type == DATE_CUSTOM) hrs = date_system.hours_per_day;
+	int hrs = hrs_per_day(date_system);
+	int secs = secs_per_day(date_system);
 	// floating-point imprecision when converting to seconds 1 -> 0.999997
-	if(fmod(epoch_diff*(hrs*60*60), 1) > 0.9) epoch_diff += 1.0/(hrs*60*60*10);
-	if(fmod(epoch_diff*(hrs*60*60), 1) < -0.9) epoch_diff -= 1.0/(hrs*60*60*10);
+	if(fmod(epoch_diff*secs, 1) > 0.9) epoch_diff += 1.0/(secs*10);
+	if(fmod(epoch_diff*secs, 1) < -0.9) epoch_diff -= 1.0/(secs*10);
 
 	date.d = (int) epoch_diff;
 	epoch_diff -= date.d;
 	date.h = (int) (epoch_diff*hrs) % hrs;
 	date.min = (int) (epoch_diff*hrs*60) % 60;
-	date.s = (int) (epoch_diff*(hrs*60*60)) % 60;
+	date.s = (int) (epoch_diff*secs) % 60;
 	return date;
 }
 
