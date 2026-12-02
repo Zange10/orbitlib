@@ -273,6 +273,6 @@ Datetime get_date_difference_from_epochs(double jd0, double jd1, DateSystem date
 Datetime change_date_system(Datetime date, DateSystem new_date_system) {
 	double jd = convert_date_JD(date);
 	if(date.date_system.date_type != DATE_CUSTOM && new_date_system.date_type == DATE_CUSTOM) jd -= J2000_UT1950;
-	if(date.date_system.date_type == DATE_CUSTOM && date.date_system.date_type != DATE_CUSTOM) jd += J2000_UT1950;
+	if(date.date_system.date_type == DATE_CUSTOM && new_date_system.date_type != DATE_CUSTOM) jd += J2000_UT1950;
 	return convert_JD_date(jd, new_date_system);
 }
