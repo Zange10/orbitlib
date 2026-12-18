@@ -1,7 +1,7 @@
 #ifndef ORBITLIB_ORBITLIB_EPHEMERIS_H
 #define ORBITLIB_ORBITLIB_EPHEMERIS_H
 
-#include "geometrylib.h"
+#include "numericslib.h"
 
 /**
  * @brief Represents the ephemeral data consisting of epoch, position, and velocity components

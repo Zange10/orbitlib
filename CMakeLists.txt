@@ -6,7 +6,7 @@ set(CMAKE_C_STANDARD 11)
 include_directories(./src ./include)
 
 # Add the submodule directory
-add_subdirectory(external/geometrylib)
+add_subdirectory(external/numericslib)
 
 add_library(orbitlib STATIC src/orbitlib.c
         src/celestial.c
@@ -23,9 +23,9 @@ add_library(orbitlib STATIC src/orbitlib.c
         include/orbitlib_transfer.h
 )
 
-target_link_libraries(orbitlib PRIVATE geometrylib)
+target_link_libraries(orbitlib PRIVATE numericslib)
 
 target_include_directories(orbitlib PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
-        ${CMAKE_CURRENT_SOURCE_DIR}/external/geometrylib/include
+        ${CMAKE_CURRENT_SOURCE_DIR}/external/numericslib/include
 )

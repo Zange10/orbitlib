@@ -1,7 +1,7 @@
 #ifndef ORBITLIB_ORBITLIB_ORBIT_H
 #define ORBITLIB_ORBITLIB_ORBIT_H
 
-#include "geometrylib.h"
+#include "numericslib.h"
 
 typedef struct Body Body;
 

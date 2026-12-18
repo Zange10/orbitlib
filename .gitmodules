@@ -1,3 +1,3 @@
-[submodule "external/geometrylib"]
-	path = external/geometrylib
-	url = https://github.com/Zange10/geometrylib
+[submodule "external/numericslib"]
+	path = external/numericslib
+	url = https://github.com/Zange10/numericslib
