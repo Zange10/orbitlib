@@ -196,6 +196,10 @@ Body * load_body_from_config_file(FILE *file, CelestSystem *system, enum STORED_
 					sscanf(value, "%lg", &g_asl); has_g_asl = 1;
 				} else if (strcmp(key, "radius") == 0) {
 					sscanf(value, "%lf", &body->radius);
+				} else if (strcmp(key, "J2") == 0) {
+					sscanf(value, "%lf", &body->j2);
+				} else if (strcmp(key, "J4") == 0) {
+					sscanf(value, "%lf", &body->j4);
 				} else if (strcmp(key, "rotational_period") == 0) {
 					sscanf(value, "%lf", &body->rotation_period);
 				} else if (strcmp(key, "sea_level_pressure") == 0) {
@@ -251,6 +255,8 @@ Body * load_body_from_config_file(FILE *file, CelestSystem *system, enum STORED_
 		body->atmo_alt *= 1e3;  // Convert from km to m
 		body->orbit.a *= 1e3;  // Convert from km to m
 	}
+
+	body->north_vec = vec3_from_angles(body->north_pole_ra, body->north_pole_decl);
 	
 	if(has_g_asl) body->mu = 9.81*g_asl * body->radius*body->radius;
 	

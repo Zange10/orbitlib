@@ -7,7 +7,7 @@
 
 
 Body * new_body() {
-	Body *new_body = (Body*) malloc(sizeof(Body));
+	Body *new_body = malloc(sizeof(Body));
 	sprintf(new_body->name, "BODY");
 	new_body->color[0] = 0.5;
 	new_body->color[1] = 0.5;
@@ -15,12 +15,15 @@ Body * new_body() {
 	new_body->id = 0;
 	new_body->mu = 0;
 	new_body->radius = 0;
+	new_body->j2 = 0;
+	new_body->j4 = 0;
 	new_body->rotation_period = 86400;
 	new_body->sl_atmo_p = 0;
 	new_body->scale_height = 1000;
 	new_body->atmo_alt = 0;
 	new_body->north_pole_decl = M_PI/2;
 	new_body->north_pole_ra = 0;
+	new_body->north_vec = vec3(0,0,1);
 	new_body->rot_ut0 = 0;
 	new_body->system = NULL;
 	new_body->ephem = NULL;

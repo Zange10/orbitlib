@@ -221,7 +221,7 @@ Orbit propagate_orbit_time(Orbit orbit, double dt) {
 
 	int c = 0;
 
-	while(fabs(t-target_t) > 1) {
+	while(fabs(t-target_t) > 1e-9) {
 		c++;
 		// prevent endless loops (floating point imprecision can lead to not changing values for very small steps)
 		if(c == 500) break;

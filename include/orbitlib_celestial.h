@@ -13,12 +13,14 @@ typedef struct Body {
 	int id;                     /**< Body ID as defined by JPL's Horizon API */
 	double mu;                  /**< Gravitational parameter (GM) [m³/s²] */
 	double radius;              /**< Physical radius of the body [m] */
+	double j2, j4;
 	double rotation_period;     /**< Sidereal rotation period [s] */
 	double sl_atmo_p;           /**< Atmospheric pressure at sea level [Pa] */
 	double scale_height;        /**< Scale height of the atmosphere [m] */
 	double atmo_alt;            /**< Maximum altitude with atmosphere (KSP-specific) [m] */
 	double north_pole_ra;		/**< Right Ascension of the north pole relative to helio-centric coordinate system [rad] */
 	double north_pole_decl;		/**< Declination of the north pole relative to helio-centric coordinate system [rad] */
+	Vector3 north_vec;
 	double rot_ut0;				/**< Rotation at UT0 (Angle between xz-plane (x+) and prime meridian) [rad] */
 	struct CelestSystem *system;/**< Pointer to the system this body is the central body of */
 	Orbit orbit;         /**< Orbit of the body at reference time (UT0) */
