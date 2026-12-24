@@ -131,15 +131,32 @@ void get_body_ephems(Body *body, Datetime min_date, Datetime max_date, Datetime 
 	fclose(file);
 }
 
-Ephem get_closest_ephem(Ephem *ephem, int num_ephems, double epoch) {
-	for(int i = 0; i < num_ephems; i++) {
-		if(epoch < ephem[i].epoch) {
-			if(i == 0) return ephem[0];
-			if(fabs(ephem[i-1].epoch - epoch) < fabs(ephem[i].epoch-epoch)) return ephem[i-1];
-			else return ephem[i];
+int get_ephem_idx_from_jd(Ephem *ephem, int num_ephems, double epoch) {
+	if(num_ephems == 0) return NAN;
+	if(num_ephems == 1 || epoch < ephem[1].epoch) return 0;
+	if(epoch >= ephem[num_ephems-1].epoch) return num_ephems-1;
+
+	int idx0 = 0, idx1 = num_ephems - 1;
+
+	while(idx0 < idx1-1) {
+		int idx_m = (idx0 + idx1)/2;
+		if(ephem[idx_m].epoch <= epoch && ephem[idx_m+1].epoch > epoch) {
+			idx0 = idx_m; break;
 		}
+
+		if(ephem[idx_m].epoch < epoch) idx0 = idx_m;
+		else idx1 = idx_m;
 	}
-	return ephem[num_ephems-1];
+	return idx0;
+}
+
+Ephem get_closest_ephem(Ephem *ephem, int num_ephems, double epoch) {
+	int idx0 = get_ephem_idx_from_jd(ephem, num_ephems, epoch);
+	if(idx0 == 0 && ephem[0].epoch >= epoch) return ephem[0];
+	if(idx0 == num_ephems-1) return ephem[num_ephems-1];
+
+	if(epoch - ephem[idx0].epoch < ephem[idx0+1].epoch - epoch) return ephem[idx0];
+	return ephem[idx0+1];
 }
 
 OSV osv_from_ephem(Ephem *ephem_list, int num_ephems, double epoch, Body *cb) {

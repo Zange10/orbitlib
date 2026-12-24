@@ -35,6 +35,18 @@ void print_ephem(Ephem ephem);
  */
 void get_body_ephems(Body *body, Datetime min_date, Datetime max_date, Datetime time_step, const char *ephem_directory);
 
+
+/**
+ * @brief Determines the last ephemeris index that is earlier than the given epoch (first ephem if epoch is smaller than all)
+ *
+ * @param ephem Array of ephemeris entries
+ * @param num_ephems Number of entries in the ephemeris list
+ * @param epoch Time at which to compute the state (Julian Date)
+ * @return Last ephemeris index that is earlier than the given epoch
+ */
+int get_ephem_idx_from_jd(Ephem *ephem, int num_ephems, double epoch);
+
+
 /**
  * @brief Interpolates an ephemeris list to get the state vector at a given epoch
  *
